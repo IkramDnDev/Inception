@@ -60,3 +60,5 @@ volumes:
 
 networks:
   inception:
+    name: inception_network
+    driver: bridge
