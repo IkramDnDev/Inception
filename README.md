@@ -70,6 +70,7 @@ The communication between services follows a strict and controlled flow:
 ---
 
 ### System Architecture Diagram
+```
 [ WWW / Browser ]
         │
         │ HTTPS (TLS) Port 443
@@ -99,5 +100,6 @@ The communication between services follows a strict and controlled flow:
 │      │ Persistence│                    │ Persistence│      │
 │      └────────────┘                    └────────────┘      │
 └────────────────────────────────────────────────────────────┘
+```
 ## Instructions
 
