@@ -255,19 +255,15 @@ Make sure your /etc/hosts file is correctly configured so the domain points to 1
 
 ## project-description
 
-### What is Docker and Why Use It Here?
+### ◦ Virtual Machines vs. Docker
 
-Docker is an open-source containerization platform designed to package applications and their entire runtime dependencies into isolated, immutable environments called containers. In this project, Docker is utilized to decouple our web infrastructure from the host operating system's configuration, ensuring that Nginx, WordPress, and MariaDB run identically regardless of the underlying machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than relying on automated pre-built stacks, Docker provides granular control over system daemons, user privileges, and structural ports. This approach guarantees complete environment consistency, rapid deployment, and a minimized security attack surface—all while adhering to strict architectural isolation guidelines that separate execution logic, network routing, and data persistence.
+Docker is a containerization platform that packages applications and their dependencies into isolated, immutable environments. In this project, it decouples our web infrastructure from the host OS, ensuring Nginx, WordPress, and MariaDB run identically across any machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than pre-built stacks, Docker grants granular control over system daemons, user privileges, and structural ports, minimizing the security attack surface while ensuring environment consistency.
 
 ### ◦ Virtual Machines vs. Docker
 
-To understand the core architectural choices of this project, it is essential to analyze how virtualization differs from containerization. 
+**Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor. Each VM emulates a full physical computer, packing a complete guest OS, standalone kernel, and virtual drivers. This architecture introduces immense resource overhead (gigabytes of RAM/disk space) and slow boot times because the guest kernel must fully initialize hardware tables.
 
-**Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor (such as VirtualBox or VMware). Each VM emulates an entire physical computer, meaning it must include a complete guest operating system, virtual device drivers, and a standalone kernel. Because the guest kernel must initialize virtual hardware tables and manage its own memory stacks, VMs incur immense resource overhead (consuming gigabytes of RAM and disk space) and suffer from slow boot times.
-
-**Docker**, on the other hand, utilizes OS-level containerization. Instead of emulating hardware, Docker shares the host machine's Linux kernel directly. It achieves strict process isolation using native kernel features: **Namespaces** (to isolate networks, processes, mount points, and users) and **Control Groups (cgroups)** (to meter and limit resource usage like CPU and RAM). Containers contain only the application binaries, configuration files, and libraries needed to run the daemon, making them extremely lightweight, efficient, and capable of booting in milliseconds.
-
-For this infrastructure, Docker allows us to run Nginx, WordPress, and MariaDB in complete isolation from each other on a single Debian host without the crippling performance penalties of running three separate virtual operating systems.
+**Docker** utilizes OS-level containerization by sharing the host machine's Linux kernel directly. It achieves strict process isolation via native kernel features: **Namespaces** (to isolate networks, processes, mounts, and users) and **Control Groups / cgroups** (to meter and limit CPU and RAM usage). Containers contain only the necessary binaries and configuration files, making them extremely lightweight, efficient, and capable of booting in milliseconds.
 
 | Feature                 | Virtual Machines (VMs)                                | Docker Containers                                           |
 | :---                    | :---                                                  | :---                                                        |
@@ -283,15 +279,11 @@ For this infrastructure, Docker allows us to run Nginx, WordPress, and MariaDB i
 
 ### ◦ Secrets vs. Environment Variables
 
-Managing sensitive configuration data requires a strict balance between flexibility and data security, highlighting a critical architectural distinction between environment variables and runtime secrets.
+Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
-**Environment Variables (`.env`):** 
-are highly dynamic key-value pairs injected directly into the container's environment space at runtime. They are ideal for non-sensitive operational parameters such as the domain name (`WP_URL=idahhan.42.fr`), database names, or application titles. However, they are fundamentally insecure for cryptographic keys or database credentials. Environment variables are stored in plaintext within the system memory, are inherited by child processes, and remain permanently exposed to any user with system-level terminal access via standard debugging utilities like `docker inspect` or the container-internal `env` command.
+**Environment Variables (`.env`)** are plaintext key-value pairs injected directly into the container's environment space. They are ideal for non-sensitive operational parameters like domain names (`WP_URL=idahhan.42.fr`) or database names. However, they are fundamentally insecure for sensitive data. They reside permanently in system memory, are inherited by child processes, and remain fully exposed via basic diagnostic tools like `docker inspect` or the container-internal `env` command.
 
-**Docker Secrets:**
-conversely, are engineered explicitly to handle highly sensitive data like root passwords or private SSL keys. In a production mesh or localized setup, secrets are securely read by the container runtime engine and mounted exclusively as temporary, in-memory files (stored within a specialized RAMfs mount point at `/run/secrets/<secret_name>`). Because these secrets exist entirely in volatile RAM inside the container, they never touch the non-volatile container storage layers, cannot be leaked through image layer history, and instantly vanish from the system if the container daemon drops or stops. 
-
-For this project, isolating deployment credentials into explicit secret boundaries safeguards our relational database credentials from unauthorized process manipulation and container inspection logs.
+**Docker Secrets** are engineered explicitly to secure cryptographic keys, certificates, and root passwords. The container runtime engine reads these values and mounts them exclusively as temporary, in-memory files at `/run/secrets/<secret_name>` using a virtual volatile file system (**RAMfs**). Because these secrets exist solely in RAM, they never touch the non-volatile storage layers, cannot be leaked through image build history, and instantly vanish from the host system if the container daemon stops.
 
 | Feature                  | Environment Variables             | Docker Secrets                             |
 |--------------------------|-----------------------------------|--------------------------------------------|
