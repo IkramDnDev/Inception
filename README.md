@@ -251,5 +251,32 @@ https://<your_login>.42.fr
 ```
 Make sure your /etc/hosts file is correctly configured so the domain points to 127.0.0.1.
 
+---
+
 ## project-description
 
+### What is Docker and Why Use It Here?
+
+Docker is an open-source containerization platform designed to package applications and their entire runtime dependencies into isolated, immutable environments called containers. In this project, Docker is utilized to decouple our web infrastructure from the host operating system's configuration, ensuring that Nginx, WordPress, and MariaDB run identically regardless of the underlying machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than relying on automated pre-built stacks, Docker provides granular control over system daemons, user privileges, and structural ports. This approach guarantees complete environment consistency, rapid deployment, and a minimized security attack surface—all while adhering to strict architectural isolation guidelines that separate execution logic, network routing, and data persistence.
+
+### ◦ Virtual Machines vs. Docker
+
+To understand the core architectural choices of this project, it is essential to analyze how virtualization differs from containerization. 
+
+**Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor (such as VirtualBox or VMware). Each VM emulates an entire physical computer, meaning it must include a complete guest operating system, virtual device drivers, and a standalone kernel. Because the guest kernel must initialize virtual hardware tables and manage its own memory stacks, VMs incur immense resource overhead (consuming gigabytes of RAM and disk space) and suffer from slow boot times.
+
+**Docker**, on the other hand, utilizes OS-level containerization. Instead of emulating hardware, Docker shares the host machine's Linux kernel directly. It achieves strict process isolation using native kernel features: **Namespaces** (to isolate networks, processes, mount points, and users) and **Control Groups (cgroups)** (to meter and limit resource usage like CPU and RAM). Containers contain only the application binaries, configuration files, and libraries needed to run the daemon, making them extremely lightweight, efficient, and capable of booting in milliseconds.
+
+For this infrastructure, Docker allows us to run Nginx, WordPress, and MariaDB in complete isolation from each other on a single Debian host without the crippling performance penalties of running three separate virtual operating systems.
+
+| Feature                 | Virtual Machines (VMs)                                | Docker Containers                                           |
+| :---                    | :---                                                  | :---                                                        |
+| **Architecture**        | Hardware-level virtualization via Hypervisor          | OS-level virtualization sharing the Host Kernel             |
+| **Guest OS**            | Requires a full, standalone Guest OS per VM           | No Guest OS; packs only necessary binaries/libs             |
+| **Resource Efficiency** | High overhead (heavy RAM, CPU, and disk usage)        | Minimal overhead (lightweight, minimal RAM/disk footprints) |
+| **Boot Time**           | Minutes (requires complete OS boot sequence)          | Milliseconds (starts instantly as a standard host process)  |
+| **Isolation Mechanics** | Total hardware and kernel encapsulation               | Process-level isolation via Kernel Namespaces & Cgroups     |
+| **Portability**         | Heavy and difficult to port across cloud environments | Highly portable; runs identically on any system with Docker |
+| **Size**                | Typically Gigabytes (GB)                              | Typically Megabytes (MB)                                    |
+
+---
