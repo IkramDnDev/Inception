@@ -32,6 +32,7 @@
   - [Docker Network vs Host Network](#docker-network-vs-host-network)
   - [Docker Volumes vs Bind Mounts](#docker-volumes-vs-bind-mounts)
 - [Resources](#resources)
+- [AI Usage Disclosure](#ai-usage-disclosure)
 
 ## Description
 
@@ -337,3 +338,17 @@ Network configuration directly impacts container isolation, service discovery, a
 | **Port Mapping** | Required to expose services to the host (`443:443`) | Automatic; services bind directly to host ports |
 | **Security Risk** | Minimal; internal services are hidden from public | Elevated; internal service daemons are directly exposed |
 | **Performance** | Minor routing overhead via virtual network bridge | Bare-metal performance with zero routing overhead |
+
+### AI Usage Disclosure
+
+In strict compliance with the project guidelines, AI tools (primarily Google Gemini) were utilized as architectural and debugging assistants. No code or configuration was blindly deployed; every output was audited, manually modified, and verified against the runtime environment.
+
+AI assistance was restricted to the following specific engineering tasks:
+
+- **Scripting & Orchestration Optimization:** Assisted in designing the deterministic startup sequence inside the MariaDB `setup.sh` wrapper, leveraging `mariadb-admin ping` loops to guarantee database stability before executing secondary hooks.
+- **Debugging & Permission Diagnostics:** Provided troubleshooting strategies for complex `UID/GID` permission mismatches encountered when mounting local persistent host folders to the container data paths.
+- **Configuration Fine-Tuning:** Provided baseline syntax templates for the Nginx server block configurations (handling TLSv1.2/v1.3 protocol limitations) and the PHP-FPM FastCGI pool parameters (`www.conf`).
+- **Architectural Analysis & Technical Logic:** Aided in structuring and verifying the technical accuracy of the core system comparisons required by the subject (e.g., memory mechanics of RAMfs for Secrets versus plaintext parameters in Environment Variables).
+- **Documentation Engineering:** Assisted in drafting and formatting this `README.md` to ensure complete scannability, structural clarity, and compliance with curriculum evaluation standards.
+
+*All AI-assisted structures were manually verified, tested throughout destructive container lifecycles, and adapted to ensure absolute compliance with the 42 curriculum mandates.*
