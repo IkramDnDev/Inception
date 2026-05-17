@@ -1,23 +1,25 @@
-*This project has been created as part of the 42 curriculum by idahhan.*
+<p align="center"><i>This project has been created as part of the 42 curriculum by idahhan.</i></p>
 
-```text
+<p align="center">
+<pre>
     ____                      __  _             
    /  _/___  ________  ____  / /_(_)___  ____  
    / // __ \/ ___/ _ \/ __ \/ __/ / __ \/ __ \ 
  _/ // / / / /__/  __/ /_/ / /_/ / /_/ / / / / 
 /___/_/ /_/\___/\___/ .___/\__/_/\____/_/ /_/  
-                   /_/
-```
-**A secure and minimal web infrastructure, orchestrated with Docker Compose.**
+                   /_/                         
+</pre>
+</p>
 
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![NGINX](https://img.shields.io/badge/NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![WordPress](https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
-![Debian Linux](https://img.shields.io/badge/Debian_Linux-0D597F?style=for-the-badge&logo=debian-linux&logoColor=white)
+<p align="center"><b>A secure and minimal web infrastructure, orchestrated with Docker Compose.</b></p>
 
-</div>
-
+<p align="center">
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
+<img src="https://img.shields.io/badge/NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white" />
+<img src="https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white" />
+<img src="https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white" />
+<img src="https://img.shields.io/badge/Debian_Linux-0D597F?style=for-the-badge&logo=debian-linux&logoColor=white" />
+</p>
 
 ## Table of Contents
 
