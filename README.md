@@ -259,7 +259,7 @@ Make sure your /etc/hosts file is correctly configured so the domain points to 1
 
 Docker is a containerization platform that packages applications and their dependencies into isolated, immutable environments. In this project, it decouples our web infrastructure from the host OS, ensuring Nginx, WordPress, and MariaDB run identically across any machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than pre-built stacks, Docker grants granular control over system daemons, user privileges, and structural ports, minimizing the security attack surface while ensuring environment consistency.
 
-### ◦ Virtual Machines vs Docker
+### Virtual Machines vs Docker
 
 **Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor. Each VM emulates a full physical computer, packing a complete guest OS, standalone kernel, and virtual drivers. This architecture introduces immense resource overhead (gigabytes of RAM/disk space) and slow boot times because the guest kernel must fully initialize hardware tables.
 
@@ -277,7 +277,7 @@ Docker is a containerization platform that packages applications and their depen
 
 ---
 
-### ◦ Secrets vs Environment Variabless
+### Secrets vs Environment Variabless
 
 Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
@@ -297,3 +297,18 @@ Managing sensitive configuration data requires a strict architectural separation
 
 ### Docker Network vs Host Network
 
+
+Network configuration directly impacts container isolation, service discovery, and security posture within a virtualized system.
+
+**Docker Network (Bridge Mode)** creates a private, isolated virtual software bridge inside the host system. Each container connected to this custom network receives its own internal IP address (typically in the `172.18.0.0/16` range). Containers can resolve and communicate with each other dynamically using their container names as hostnames via Docker’s embedded DNS engine. Crucially, their ports are completely closed to the outside world unless explicitly exposed using port-forwarding rules in the Compose file. This establishes a perimeter of **least privilege**, allowing WordPress to query MariaDB internally while blocking anyone on the internet from directly scanning or attacking the database port.
+
+**Host Network (`network: host`)** removes network isolation between the container and the Docker host entirely. Instead of receiving an independent network stack, the container binds its daemons directly to the host machine’s physical network interfaces. For example, if Nginx inside the container listens on port 443, it immediately occupies port 443 of the actual host machine without any port-mapping abstraction. While this eliminates routing latency and maximizes throughput by bypassing the virtual software bridge, it completely breaks container network isolation and introduces high security vulnerabilities and port conflict risks.
+
+| Feature | Docker Network (Bridge Mode) | Host Network (`network: host`) |
+| :--- | :--- | :--- |
+| **Isolation Layer** | Dedicated, isolated virtual software network | No isolation; shares the host’s network space |
+| **IP Addressing** | Each container gets a unique, private internal IP | Shared directly with the Host machine's IP |
+| **Service Discovery** | Native DNS; containers resolve via service names | Must rely on host IPs and manual port handling |
+| **Port Mapping** | Required to expose services to the host (`443:443`) | Automatic; services bind directly to host ports |
+| **Security Risk** | Minimal; internal services are hidden from public | Elevated; internal service daemons are directly exposed |
+| **Performance** | Minor routing overhead via virtual network bridge | Bare-metal performance with zero routing overhead |
