@@ -281,7 +281,7 @@ Docker is a containerization platform that packages applications and their depen
 
 Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
-**Environment Variables (`.env`)** are plaintext key-value pairs injected directly into the container's environment space. They are ideal for non-sensitive operational parameters like domain names (`WP_URL=idahhan.42.fr`) or database names. However, they are fundamentally insecure for sensitive data. They reside permanently in system memory, are inherited by child processes, and remain fully exposed via basic diagnostic tools like `docker inspect` or the container-internal `env` command.
+**Environment Variables (`.env`)** are plaintext key-value pairs injected directly into the container's environment space. They are ideal for non-sensitive operational parameters like domain names (`WP_URL=<login>.42.fr`) or database names. However, they are fundamentally insecure for sensitive data. They reside permanently in system memory, are inherited by child processes, and remain fully exposed via basic diagnostic tools like `docker inspect` or the container-internal `env` command.
 
 **Docker Secrets** are engineered explicitly to secure cryptographic keys, certificates, and root passwords. The container runtime engine reads these values and mounts them exclusively as temporary, in-memory files at `/run/secrets/<secret_name>` using a virtual volatile file system (**RAMfs**). Because these secrets exist solely in RAM, they never touch the non-volatile storage layers, cannot be leaked through image build history, and instantly vanish from the host system if the container daemon stops.
 
