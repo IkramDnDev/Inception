@@ -1,3 +1,5 @@
+*This project has been created as part of the 42 curriculum by idahhan.*
+
 ```text
     ____                      __  _             
    /  _/___  ________  ____  / /_(_)___  ____  
@@ -6,14 +8,16 @@
 /___/_/ /_/\___/\___/ .___/\__/_/\____/_/ /_/  
                    /_/
 ```
-> A hardened virtualization project creating a multi-container network running exclusively on custom Debian layers.
+**A secure and minimal web infrastructure, orchestrated with Docker Compose.**
 
-[![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=plastic&logo=docker)](https://www.docker.com)
-[![Nginx](https://img.shields.io/badge/Nginx-TLS_Proxy-009639?style=plastic&logo=nginx)](https://nginx.org)
-[![WordPress](https://img.shields.io/badge/WordPress-Application-21759B?style=plastic&logo=wordpress)](https://wordpress.org)
-[![MariaDB](https://img.shields.io/badge/MariaDB-Database-003545?style=plastic&logo=mariadb)](https://mariadb.org)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![NGINX](https://img.shields.io/badge/NGINX-009639?style=for-the-badge&logo=nginx&logoColor=white)
+![WordPress](https://img.shields.io/badge/WordPress-21759B?style=for-the-badge&logo=wordpress&logoColor=white)
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
+![Alpine Linux](https://img.shields.io/badge/Debian_Linux-0D597F?style=for-the-badge&logo=alpine-linux&logoColor=white)
 
-*This project has been created as part of the 42 curriculum by idahhan.*
+</div>
+
 
 ## Table of Contents
 
