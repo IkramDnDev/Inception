@@ -261,9 +261,19 @@ Docker is a containerization platform that packages applications and their depen
 
 ### Virtual Machines vs Docker
 
-**Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor. Each VM emulates a full physical computer, packing a complete guest OS, standalone kernel, and virtual drivers. This architecture introduces immense resource overhead (gigabytes of RAM/disk space) and slow boot times because the guest kernel must fully initialize hardware tables.
+To understand the core architectural choices of this project, it is essential to analyze how virtualization differs from containerization. 
 
-**Docker** utilizes OS-level containerization by sharing the host machine's Linux kernel directly. It achieves strict process isolation via native kernel features: **Namespaces** (to isolate networks, processes, mounts, and users) and **Control Groups / cgroups** (to meter and limit CPU and RAM usage). Containers contain only the necessary binaries and configuration files, making them extremely lightweight, efficient, and capable of booting in milliseconds.
+#### **Virtual Machines (VMs)**
+- Rely on hardware-level virtualization managed entirely by a Hypervisor layer.
+- Emulate a complete physical computer system, packing a heavy standalone Guest OS, dedicated kernel, and virtual device drivers.
+- Introduce immense resource overhead, consuming gigabytes of RAM and storage disk space for each running instance.
+- Suffer from slow boot times due to the guest kernel needing to fully initialize independent virtual hardware tables.
+
+#### **Docker**
+- Utilize OS-level containerization by directly sharing and communicating with the host machine's Linux kernel.
+- Achieve strict, secure process isolation through native kernel features like **Namespaces** (isolating networks, processes, mounts, and users).
+- Control and meter hardware resource allocation like CPU and RAM footprints via **Control Groups (cgroups)**.
+- Pack only the explicit application binaries and configuration files required, making them lightweight, highly efficient, and capable of booting in milliseconds.
 
 | Feature                 | Virtual Machines (VMs)                                | Docker Containers                                           |
 | :---                    | :---                                                  | :---                                                        |
@@ -281,9 +291,17 @@ Docker is a containerization platform that packages applications and their depen
 
 Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
-**Environment Variables (`.env`)** are plaintext key-value pairs injected directly into the container's environment space. They are ideal for non-sensitive operational parameters like domain names (`WP_URL=<login>.42.fr`) or database names. However, they are fundamentally insecure for sensitive data. They reside permanently in system memory, are inherited by child processes, and remain fully exposed via basic diagnostic tools like `docker inspect` or the container-internal `env` command.
+#### **Environment Variables (`.env`)**
+- Formatted as plaintext key-value pairs injected directly into the container's runtime environment block.
+- Perfect for non-sensitive operational parameters such as domain names (`WP_URL=idahhan.42.fr`), application paths, or database names.
+- Fundamentally insecure for cryptographic keys or database credentials because they reside permanently in the system memory.
+- Inherited by all child processes and remains completely visible to anyone with terminal access through basic diagnostic commands like `docker inspect` or the container-internal `env` command.
 
-**Docker Secrets** are engineered explicitly to secure cryptographic keys, certificates, and root passwords. The container runtime engine reads these values and mounts them exclusively as temporary, in-memory files at `/run/secrets/<secret_name>` using a virtual volatile file system (**RAMfs**). Because these secrets exist solely in RAM, they never touch the non-volatile storage layers, cannot be leaked through image build history, and instantly vanish from the host system if the container daemon stops.
+#### **Docker Secrets**
+- Engineered explicitly to secure highly sensitive production data like root passwords, database credentials, and SSL certificates.
+- Read by the container runtime engine and mounted exclusively as temporary, in-memory files at `/run/secrets/<secret_name>` using a virtual volatile file system (**RAMfs**).
+- Because they exist solely in volatile RAM, they never touch the non-volatile storage layers of the disk, leaving zero trace in the image build layers.
+- Automatically unmounted and completely wiped from the system memory the exact millisecond the container daemon drops or stops.
 
 | Feature                  | Environment Variables             | Docker Secrets                             |
 |--------------------------|-----------------------------------|--------------------------------------------|
@@ -297,12 +315,19 @@ Managing sensitive configuration data requires a strict architectural separation
 
 ### Docker Network vs Host Network
 
-
 Network configuration directly impacts container isolation, service discovery, and security posture within a virtualized system.
 
-**Docker Network (Bridge Mode)** creates a private, isolated virtual software bridge inside the host system. Each container connected to this custom network receives its own internal IP address (typically in the `172.18.0.0/16` range). Containers can resolve and communicate with each other dynamically using their container names as hostnames via Docker’s embedded DNS engine. Crucially, their ports are completely closed to the outside world unless explicitly exposed using port-forwarding rules in the Compose file. This establishes a perimeter of **least privilege**, allowing WordPress to query MariaDB internally while blocking anyone on the internet from directly scanning or attacking the database port.
+#### **Docker Network (Bridge Mode)**
+- Creates a private, dedicated virtual software bridge inside the host system, giving each container its own unique internal IP address (e.g., `172.18.0.0/16`).
+- Implements Docker's embedded DNS engine, allowing containers to resolve and communicate with each other dynamically using their service names as hostnames.
+- Keeps all ports completely closed to the outside world by default. Ports are only exposed if explicitly mapped in the Compose file, establishing a perimeter of **least privilege**.
+- Allows the WordPress container to securely query the MariaDB container internally over port `3306` while blocking external internet actors from scanning or attacking the database.
 
-**Host Network (`network: host`)** removes network isolation between the container and the Docker host entirely. Instead of receiving an independent network stack, the container binds its daemons directly to the host machine’s physical network interfaces. For example, if Nginx inside the container listens on port 443, it immediately occupies port 443 of the actual host machine without any port-mapping abstraction. While this eliminates routing latency and maximizes throughput by bypassing the virtual software bridge, it completely breaks container network isolation and introduces high security vulnerabilities and port conflict risks.
+#### **Host Network (`network: host`)**
+- Removes network boundaries between the container and the host entirely, forcing the container to share the host's network stack directly.
+- Binds internal container daemons directly to the host machine's physical network interfaces. If Nginx listens on port `443`, it immediately occupies port `443` of the host without any port-forwarding layer.
+- Increases the risk of port collisions, as two containers cannot bind to the same host port simultaneously, breaking service redundancy.
+- Eliminates routing latency and maximizes throughput by bypassing the virtual software bridge, but strips away security isolation and container metadata protection.
 
 | Feature | Docker Network (Bridge Mode) | Host Network (`network: host`) |
 | :--- | :--- | :--- |
