@@ -153,5 +153,8 @@ To access the website using your custom domain, map it to your local machine by 
 
 ```bash
 sudo nano /etc/hosts
+```
+Add the following line:
+```bash
 127.0.0.1    <your_login>.42.fr
 ```
