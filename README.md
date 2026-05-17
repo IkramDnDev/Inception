@@ -113,7 +113,7 @@ Make sure the following are available on your system (or your Virtual Machine) b
 ```
 inception/
 ├── Makefile
-│   → Automates build, start, stop, and cleanup of the infrastructure.
+│   → Automates build, and cleanup of the infrastructure.
 
 ├── secrets/
 │   → Stores sensitive credentials (not tracked by Git).
