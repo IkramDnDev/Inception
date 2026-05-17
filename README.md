@@ -22,8 +22,8 @@
 ## Table of Contents
 
 - [Description](#description)
-- [Architecture Overview](#architecture-overview)
-- [Project Structure](#project-structure)
+  - [Architecture Overview](#architecture-overview)
+  - [Project Structure](#project-structure)
 - [Instructions](#instructions)
   - [Installation](#installation)
   - [Execution](#execution)
@@ -48,7 +48,7 @@ The main objective of this project is to understand how to design, deploy, and m
 
 Through this implementation, key concepts such as container networking, data persistence using volumes, service orchestration, and secure configuration practices are explored in a practical and controlled environment.
 
-## Architecture Overview
+### Architecture Overview
 
 The entire infrastructure is deployed inside a dedicated Docker bridge network, ensuring that all services communicate internally without being directly exposed to the host machine (except for the entry point).
 
