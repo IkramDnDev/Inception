@@ -251,5 +251,5 @@ https://<your_login>.42.fr
 ```
 Make sure your /etc/hosts file is correctly configured so the domain points to 127.0.0.1.
 
-##project-description
+## project-description
 
