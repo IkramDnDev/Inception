@@ -255,7 +255,7 @@ Make sure your /etc/hosts file is correctly configured so the domain points to 1
 
 ## project-description
 
-### ◦ Virtual Machines vs. Docker
+### What is Docker and Why Use It Here?
 
 Docker is a containerization platform that packages applications and their dependencies into isolated, immutable environments. In this project, it decouples our web infrastructure from the host OS, ensuring Nginx, WordPress, and MariaDB run identically across any machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than pre-built stacks, Docker grants granular control over system daemons, user privileges, and structural ports, minimizing the security attack surface while ensuring environment consistency.
 
