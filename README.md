@@ -86,7 +86,7 @@ The architecture is isolated within a single Docker bridge network named incepti
 ```
 **Communication flow:**
 
-1. A user sends an HTTPS request to the domain `https://idahhan.42.fr`
+1. A user sends an HTTPS request to the domain `https://<login>.42.fr`
 2. NGINX receives the request on port `443` and handles TLS encryption/decryption
 3. If the request targets a dynamic PHP resource, NGINX forwards it to WordPress via FastCGI (port `9000`)
 4. WordPress processes the request using PHP-FPM and determines if database access is required
@@ -138,4 +138,20 @@ inception/
         └── mariadb/
             ├── Dockerfile → Builds MariaDB image
             └── tools/setup.sh → Initializes database and users
+```
+### Installation
+
+**Step 1 — Clone the repository**
+
+```bash
+git clone https://github.com/<your_login>/inception.git
+cd inception
+```
+**Step 2 — Add your domain to `/etc/hosts`**
+
+To access the website using your custom domain, map it to your local machine by editing the `/etc/hosts` file:
+
+```bash
+sudo nano /etc/hosts
+127.0.0.1    <your_login>.42.fr
 ```
