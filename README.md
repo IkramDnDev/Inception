@@ -339,6 +339,38 @@ Network configuration directly impacts container isolation, service discovery, a
 | **Security Risk** | Minimal; internal services are hidden from public | Elevated; internal service daemons are directly exposed |
 | **Performance** | Minor routing overhead via virtual network bridge | Bare-metal performance with zero routing overhead |
 
+---
+
+## Resources
+
+### Docker and Containers
+
+- [Docker Official Documentation](https://docs.docker.com/) — The complete reference for all Docker features
+- [Docker Compose File Reference](https://docs.docker.com/compose/compose-file/) — Full syntax for `docker-compose.yml`
+- [Dockerfile Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/) — Official guide to writing efficient Dockerfiles
+- [Docker Networking](https://docs.docker.com/network/) — Understanding bridge, host, overlay, and other modes
+- [Docker Storage: Volumes and Bind Mounts](https://docs.docker.com/storage/) — How data persists in Docker
+- [Docker Secrets](https://docs.docker.com/engine/swarm/secrets/) — Securely passing sensitive data to containers
+- [OCI Container Image Specification](https://specs.opencontainers.org/) — The open standard behind Docker images and containers
+
+### Services
+
+- [NGINX Documentation](https://nginx.org/en/docs/) — Full NGINX configuration reference
+- [NGINX FastCGI Module](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html) — How NGINX proxies PHP requests via FastCGI
+- [WordPress CLI (WP-CLI)](https://wp-cli.org/) — The command-line tool used to automate WordPress installation
+- [WordPress Developer Handbook](https://developer.wordpress.org/) — Official WordPress developer reference
+- [MariaDB Knowledge Base](https://mariadb.com/kb/en/documentation/) — MariaDB configuration, SQL, and administration
+- [PHP-FPM Configuration Reference](https://www.php.net/manual/en/install.fpm.php) — PHP FastCGI Process Manager documentation
+
+### Security and TLS
+
+- [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) — Generates secure NGINX TLS configurations
+- [Mozilla TLS Best Practices](https://wiki.mozilla.org/Security/Server_Side_TLS) — Which TLS versions and cipher suites to use
+- [Docker Security Overview](https://docs.docker.com/engine/security/) — Security features built into Docker (namespaces, cgroups, capabilities)
+- [Linux Namespaces and Container Internals](https://blog.quarkslab.com/) — Deep technical articles on how containers achieve isolation
+
+---
+
 ### AI Usage Disclosure
 
 In strict compliance with the project guidelines, AI tools (primarily Google Gemini) were utilized as architectural and debugging assistants. No code or configuration was blindly deployed; every output was audited, manually modified, and verified against the runtime environment.
