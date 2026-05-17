@@ -26,7 +26,6 @@
   - [Project Structure](#project-structure)
 - [Instructions](#instructions)
   - [Installation](#installation)
-  - [Execution](#execution)
 - [Project Description](#project-description)
   - [Virtual Machines vs Docker](#virtual-machines-vs-docker)
   - [Secrets vs Environment Variables](#secrets-vs-environment-variables)
@@ -147,6 +146,8 @@ inception/
 git clone https://github.com/<your_login>/inception.git
 cd inception
 ```
+---
+
 **Step 2 — Add your domain to `/etc/hosts`**
 
 To access the website using your custom domain, map it to your local machine by editing the `/etc/hosts` file:
@@ -158,7 +159,9 @@ Add the following line:
 ```bash
 127.0.0.1    <your_login>.42.fr
 ```
-### Step 3 — Create your secrets
+---
+
+**Step 3 — Create your secrets**
 
 Create the required secret files inside the `secrets/` directory. Each file must contain only the corresponding password:
 
@@ -170,3 +173,83 @@ echo "your_wp_admin_password" > secrets/wp_admin_password.txt
 echo "your_wp_user_password" > secrets/wp_user_password.txt
 ```
 > Make sure `secrets/` is listed in `.gitignore`. These files must **never** be committed or pushed to any remote repository.
+
+---
+
+**Step 4 — Configure the `.env` file**
+
+Edit the `.env` file inside the `srcs/` directory and set the required environment variables:
+
+```bash
+nano srcs/.env
+```
+
+```env
+# === Domain ===
+DOMAIN_NAME=<your_login>.42.fr        # The full domain name for your WordPress site
+
+# === MariaDB ===
+MYSQL_DATABASE=wordpress              # Name of the database WordPress will use
+MYSQL_USER=<your_login>               # MariaDB user that WordPress connects as
+
+# === WordPress ===
+WP_ADMIN_USER=<your_login>            # Username for the WordPress admin account
+WP_ADMIN_EMAIL=you@student.42.fr      # Admin email address
+WP_USER=wpuser                        # A second, non-admin WordPress user
+WP_USER_EMAIL=wpuser@student.42.fr    # Second user email address
+WP_TITLE=Inception_Project            # Title of the Site
+
+```
+> Passwords are **not** in this file — they are loaded at runtime from the `secrets/` directory via Docker secrets.
+
+---
+
+**Step 5 — Check the Makefile data path**
+
+Make sure the data directory paths defined in the Makefile match your system:
+
+```makefile
+/home/<your_login>/data/mariadb
+/home/<your_login>/data/wordpress
+```
+Update <your_login> if needed to avoid permission issues. These directories are used to store persistent data for MariaDB and WordPress.
+
+---
+
+**Step 6 — Build and start the infrastructure**
+
+Run the following command to build and start all services:
+
+```bash
+make
+```
+This command will:
+- Create the required data directories
+- Build all Docker images
+- Start the containers in detached mode
+
+**Available Makefile Commands**
+
+| Command       | Description                                                       |
+|---------------|-------------------------------------------------------------------|
+| `make`        | Builds and starts the full infrastructure                         |
+| `make up`     | Starts the infrastructure (build + run)                           |
+| `make down`   | Stops and removes all running containers                          |
+| `make fclean` | Stops containers, removes images, and deletes all persistent data |
+| `make re`     | Fully resets the project (clean + rebuild)                        |
+
+> `make fclean` **permanently deletes** all WordPress files and the entire MariaDB database. Use with extreme care.
+
+---
+
+**Step 7 — Access the WordPress site**
+
+Once the infrastructure is running, open your browser and go to:
+
+```bash
+https://<your_login>.42.fr
+```
+Make sure your /etc/hosts file is correctly configured so the domain points to 127.0.0.1.
+
+##project-description
+
