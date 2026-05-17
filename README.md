@@ -1,4 +1,17 @@
-# Inception
+```text
+    ____                      __  _             
+   /  _/___  ________  ____  / /_(_)___  ____  
+   / // __ \/ ___/ _ \/ __ \/ __/ / __ \/ __ \ 
+ _/ // / / / /__/  __/ /_/ / /_/ / /_/ / / / / 
+/___/_/ /_/\___/\___/ .___/\__/_/\____/_/ /_/  
+                   /_/
+
+> A hardened virtualization project creating a multi-container network running exclusively on custom Debian layers.
+
+[![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=plastic&logo=docker)](https://www.docker.com)
+[![Nginx](https://img.shields.io/badge/Nginx-TLS_Proxy-009639?style=plastic&logo=nginx)](https://nginx.org)
+[![WordPress](https://img.shields.io/badge/WordPress-Application-21759B?style=plastic&logo=wordpress)](https://wordpress.org)
+[![MariaDB](https://img.shields.io/badge/MariaDB-Database-003545?style=plastic&logo=mariadb)](https://mariadb.org)
 
 *This project has been created as part of the 42 curriculum by idahhan.*
 
