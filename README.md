@@ -33,6 +33,9 @@
   - [Docker Volumes vs Bind Mounts](#docker-volumes-vs-bind-mounts)
 - [Resources](#resources)
 - [AI Usage Disclosure](#ai-usage-disclosure)
+  - [Docker and Containers](#docker-and-containers)
+  - [Services](#services)
+  - [Security and TLS](#security-and-tls)
 
 ## Description
 
