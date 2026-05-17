@@ -280,3 +280,22 @@ For this infrastructure, Docker allows us to run Nginx, WordPress, and MariaDB i
 | **Size**                | Typically Gigabytes (GB)                              | Typically Megabytes (MB)                                    |
 
 ---
+
+### ◦ Secrets vs. Environment Variables
+
+Managing sensitive configuration data requires a strict balance between flexibility and data security, highlighting a critical architectural distinction between environment variables and runtime secrets.
+
+**Environment Variables (`.env`)** are highly dynamic key-value pairs injected directly into the container's environment space at runtime. They are ideal for non-sensitive operational parameters such as the domain name (`WP_URL=idahhan.42.fr`), database names, or application titles. However, they are fundamentally insecure for cryptographic keys or database credentials. Environment variables are stored in plaintext within the system memory, are inherited by child processes, and remain permanently exposed to any user with system-level terminal access via standard debugging utilities like `docker inspect` or the container-internal `env` command.
+
+**Docker Secrets**, conversely, are engineered explicitly to handle highly sensitive data like root passwords or private SSL keys. In a production mesh or localized setup, secrets are securely read by the container runtime engine and mounted exclusively as temporary, in-memory files (stored within a specialized RAMfs mount point at `/run/secrets/<secret_name>`). Because these secrets exist entirely in volatile RAM inside the container, they never touch the non-volatile container storage layers, cannot be leaked through image layer history, and instantly vanish from the system if the container daemon drops or stops. 
+
+For this project, isolating deployment credentials into explicit secret boundaries safeguards our relational database credentials from unauthorized process manipulation and container inspection logs.
+
+| Feature | Environment Variables (`.env`) | Docker Secrets |
+| :--- | :--- | :--- |
+| **Primary Use Case** | Non-sensitive application configs (URLs, names, paths) | Sensitive production data (mots de passe, certificates, private keys) |
+| **Storage Location** | Plaintext system environment memory block | Volatile in-memory file system (`RAMfs` at `/run/secrets/`) |
+| **Security Exposure** | Highly vulnerable; visible in `docker inspect` and logs | Deeply secured; encapsulated inside the process namespace |
+| **Persistence Type** | Static string bound to the container runtime state | Temporary stream that completely unmounts when stopped |
+| **Access Control** | Readily accessible to any sub-process or command | Restricted to specific services explicitly granted access in YAML |
+| **Git Leakage Risk** | High; easily committed via text parameters if un-ignored | Non-existent; references point to isolated local text assets |
