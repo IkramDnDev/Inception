@@ -56,7 +56,7 @@ Only one service is publicly accessible: **NGINX**, which acts as the secure gat
 
 The communication between services follows a strict and controlled flow:
 
-### System Architecture Diagram
+**System Architecture Diagram**
 ```
 [ WWW / Browser ]
         │
