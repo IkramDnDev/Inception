@@ -158,3 +158,15 @@ Add the following line:
 ```bash
 127.0.0.1    <your_login>.42.fr
 ```
+### Step 3 — Create your secrets
+
+Create the required secret files inside the `secrets/` directory. Each file must contain only the corresponding password:
+
+```bash
+mkdir -p secrets
+echo "your_db_password" > secrets/db_password.txt
+echo "your_db_root_password" > secrets/db_root_password.txt
+echo "your_wp_admin_password" > secrets/wp_admin_password.txt
+echo "your_wp_user_password" > secrets/wp_user_password.txt
+
+> Make sure `secrets/` is listed in `.gitignore`. These files must **never** be committed or pushed to any remote repository.
