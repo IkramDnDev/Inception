@@ -287,7 +287,7 @@ To understand the core architectural choices of this project, it is essential to
 
 ---
 
-### Secrets vs Environment Variabless
+### Secrets vs Environment Variables
 
 Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
