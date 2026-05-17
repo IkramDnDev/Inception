@@ -56,19 +56,6 @@ Only one service is publicly accessible: **NGINX**, which acts as the secure gat
 
 The communication between services follows a strict and controlled flow:
 
-**Communication flow:**
-
-1. A user sends an HTTPS request to the domain `https://idahhan.42.fr`
-2. NGINX receives the request on port `443` and handles TLS encryption/decryption
-3. If the request targets a dynamic PHP resource, NGINX forwards it to WordPress via FastCGI (port `9000`)
-4. WordPress processes the request using PHP-FPM and determines if database access is required
-5. If needed, WordPress queries MariaDB on port `3306` to retrieve or store data
-6. MariaDB responds with the requested information
-7. WordPress generates the final HTML response
-8. NGINX sends the response back to the client
-
----
-
 ### System Architecture Diagram
 ```
 [ WWW / Browser ]
@@ -101,5 +88,18 @@ The communication between services follows a strict and controlled flow:
 │      └────────────┘                    └────────────┘      │
 └────────────────────────────────────────────────────────────┘
 ```
+**Communication flow:**
+
+1. A user sends an HTTPS request to the domain `https://idahhan.42.fr`
+2. NGINX receives the request on port `443` and handles TLS encryption/decryption
+3. If the request targets a dynamic PHP resource, NGINX forwards it to WordPress via FastCGI (port `9000`)
+4. WordPress processes the request using PHP-FPM and determines if database access is required
+5. If needed, WordPress queries MariaDB on port `3306` to retrieve or store data
+6. MariaDB responds with the requested information
+7. WordPress generates the final HTML response
+8. NGINX sends the response back to the client
+
+---
+
 ## Instructions
 
