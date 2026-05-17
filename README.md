@@ -50,11 +50,7 @@ Through this implementation, key concepts such as container networking, data per
 
 ### Architecture Overview
 
-The entire infrastructure is deployed inside a dedicated Docker bridge network, ensuring that all services communicate internally without being directly exposed to the host machine (except for the entry point).
-
-Only one service is publicly accessible: **NGINX**, which acts as the secure gateway of the system. All external HTTPS requests first arrive at NGINX on port 443. From there, traffic is routed internally depending on the type of request.
-
-The communication between services follows a strict and controlled flow:
+The architecture is isolated within a single Docker bridge network named inception. NGINX serves as the sole external entry point, exposing only port 443 for secure HTTPS traffic. From there, NGINX routes PHP requests to WordPress via FastCGI on port 9000, while WordPress communicates internally with MariaDB on port 3306 for database operations.
 
 **System Architecture Diagram**
 ```
@@ -99,7 +95,47 @@ The communication between services follows a strict and controlled flow:
 7. WordPress generates the final HTML response
 8. NGINX sends the response back to the client
 
----
-
 ## Instructions
 
+### Prerequisites
+
+Make sure the following are available on your system (or your Virtual Machine) before starting:
+
+- A **Virtual Machine** running a Linux distribution — **Alpine** or **Debian** strongly recommended
+- **Docker Engine** installed — [Install Docker](https://docs.docker.com/engine/install/)
+- **Docker Compose** v2 or higher installed — [Install Compose](https://docs.docker.com/compose/install/)
+- `make` utility (`sudo apt install make` on Debian / `sudo apk add make` on Alpine)
+- `sudo` or root access on the machine
+- Minimum **4 GB RAM** and **20 GB free disk space**
+- `openssl` installed (for generating the self-signed TLS certificate)
+
+**Project Structure**
+```
+inception/
+├── Makefile
+│   → Automates build, start, stop, and cleanup of the infrastructure.
+
+├── secrets/
+│   → Stores sensitive credentials (not tracked by Git).
+│
+│   ├── db_password.txt → MariaDB user password
+│   ├── db_root_password.txt → MariaDB root password
+│   ├── wp_admin_password.txt → WordPress admin password
+│   └── wp_user_password.txt → WordPress user password
+
+└── srcs/
+    ├── .env → Environment configuration variables
+    ├── docker-compose.yml → Defines and orchestrates all services
+    └── requirements/
+        ├── nginx/
+        │   ├── Dockerfile → Builds NGINX with TLS support
+        │   └── conf/nginx.conf → Reverse proxy configuration
+        │
+        ├── wordpress/
+        │   ├── Dockerfile → Builds WordPress + PHP-FPM
+        │   └── tools/setup.sh → Installs and configures WordPress
+        │
+        └── mariadb/
+            ├── Dockerfile → Builds MariaDB image
+            └── tools/setup.sh → Initializes database and users
+```
