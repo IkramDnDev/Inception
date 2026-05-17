@@ -23,8 +23,8 @@
 
 - [Description](#description)
   - [Architecture Overview](#architecture-overview)
-  - [Project Structure](#project-structure)
 - [Instructions](#instructions)
+  - [Project Structure](#project-structure)
   - [Installation](#installation)
 - [Project Description](#project-description)
   - [Virtual Machines vs Docker](#virtual-machines-vs-docker)
@@ -259,7 +259,7 @@ Make sure your /etc/hosts file is correctly configured so the domain points to 1
 
 Docker is a containerization platform that packages applications and their dependencies into isolated, immutable environments. In this project, it decouples our web infrastructure from the host OS, ensuring Nginx, WordPress, and MariaDB run identically across any machine. By forcing us to build each service from a minimal Debian Bullseye base layer rather than pre-built stacks, Docker grants granular control over system daemons, user privileges, and structural ports, minimizing the security attack surface while ensuring environment consistency.
 
-### ◦ Virtual Machines vs. Docker
+### ◦ Virtual Machines vs Docker
 
 **Virtual Machines (VMs)** rely on hardware-level virtualization managed by a Hypervisor. Each VM emulates a full physical computer, packing a complete guest OS, standalone kernel, and virtual drivers. This architecture introduces immense resource overhead (gigabytes of RAM/disk space) and slow boot times because the guest kernel must fully initialize hardware tables.
 
@@ -277,7 +277,7 @@ Docker is a containerization platform that packages applications and their depen
 
 ---
 
-### ◦ Secrets vs. Environment Variables
+### ◦ Secrets vs Environment Variabless
 
 Managing sensitive configuration data requires a strict architectural separation between non-privileged variables and protected credentials.
 
