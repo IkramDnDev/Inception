@@ -350,7 +350,7 @@ Docker volumes store data outside the container filesystem. This means:
 
 ```bash
 # Inspect volume metadata
-docker volume inspect inception_db_data
+docker volume inspect mariadb_data
 
 # Browse volume content directly (via container)
 docker exec -it mariadb ls /var/lib/mysql
