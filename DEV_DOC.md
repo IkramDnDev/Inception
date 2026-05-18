@@ -29,7 +29,7 @@ Make sure the following tools are installed on your machine before starting:
 ### System requirements
 
 - Ports **443** must be free (HTTPS). Port 80 is not used.
-- The domain `idahhan.42.fr` must resolve to `127.0.0.1` on your machine.
+- The domain `login.42.fr` must resolve to `127.0.0.1` on your machine.
 
 Add the following line to your `/etc/hosts` file if it is not already there:
 
