@@ -117,32 +117,41 @@ Make sure the following are available on your system (or your Virtual Machine) b
 **Project Structure**
 ```
 inception/
-├── Makefile
-│   → Automates build, and cleanup of the infrastructure.
-
-├── secrets/
-│   → Stores sensitive credentials (not tracked by Git).
 │
-│   ├── db_password.txt → MariaDB user password
-│   ├── db_root_password.txt → MariaDB root password
-│   ├── wp_admin_password.txt → WordPress admin password
-│   └── wp_user_password.txt → WordPress user password
-
+├── .gitignore
+├── Makefile                          ← All build and management commands
+├── README.md                         ← documentation of all project
+├── USER_DOC.md                       ← User documentation
+├── DEV_DOC.md                        ← Developer documentation (this file)
+│
+├── secrets/                          ← Password files (NOT committed to Git)
+│   ├── db_password.txt               ← MariaDB user password
+│   ├── wp_admin_password.txt         ← WordPress admin password
+│   └── wp_user_password.txt          ← WordPress regular user password
+│
 └── srcs/
-    ├── .env → Environment configuration variables
-    ├── docker-compose.yml → Defines and orchestrates all services
+    ├── .env                          ← Non-sensitive config (NOT committed to Git)
+    ├── docker-compose.yml            ← Defines all services, networks, volumes
+    │
     └── requirements/
         ├── nginx/
-        │   ├── Dockerfile → Builds NGINX with TLS support
-        │   └── conf/nginx.conf → Reverse proxy configuration
+        │   ├── Dockerfile
+        │   └── conf/
+        │       └── nginx.conf        ← NGINX config (TLSv1.2/1.3, port 443)
         │
         ├── wordpress/
-        │   ├── Dockerfile → Builds WordPress + PHP-FPM
-        │   └── tools/setup.sh → Installs and configures WordPress
+        │   ├── Dockerfile
+        │   └── conf/
+        │       └── www.conf          ← Wordpress config
+        │   └── tools/
+        │       └── setup.sh          ← WP-CLI setup script
         │
         └── mariadb/
-            ├── Dockerfile → Builds MariaDB image
-            └── tools/setup.sh → Initializes database and users
+            ├── Dockerfile
+            └── conf/
+                └── 50-server.cnf     ← DB init script
+            └── tools/
+                └── setup.sh          ← Mariadb config
 ```
 ### Installation
 
