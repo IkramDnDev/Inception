@@ -2,6 +2,8 @@ services:
   mariadb:
     build: ./requirements/mariadb
     image : mariadb:idahhan
+    secrets:
+      - db_password
     container_name: mariadb
     env_file:
       - .env
@@ -14,6 +16,10 @@ services:
   wordpress:
     build: ./requirements/wordpress
     image : wordpress:idahhan
+    secrets:
+      - db_password
+      - wp_admin_password
+      - wp_user_password
     container_name: wordpress
     env_file:
       - .env
@@ -62,3 +68,11 @@ networks:
   inception:
     name: inception_network
     driver: bridge
+
+secrets:
+  db_password:
+    file: ../secrets/db_password.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt

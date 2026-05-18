@@ -1,5 +1,9 @@
 #!/bin/bash
 
+MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
+WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
+
 # Attendre que MariaDB soit accessible sur le réseau
 while ! mariadb-admin ping -h mariadb --silent; do
     echo "En attente de MariaDB..."
