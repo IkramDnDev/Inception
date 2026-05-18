@@ -249,9 +249,9 @@ Each service has its own `Dockerfile` under `srcs/requirements/<service>/`. All 
 
 | Image      | Base          | Key packages installed                        |
 |------------|---------------|-----------------------------------------------|
-| `nginx`    | Alpine        | `nginx`, `openssl` (for self-signed cert)     |
-| `wordpress`| Alpine        | `php83`, `php83-fpm`, `php83-mysqli`, `wp-cli`|
-| `mariadb`  | Alpine        | `mariadb`, `mariadb-client`                   |
+| `nginx`    | Debian        | `nginx`, `openssl` (for self-signed cert)     |
+| `wordpress`| Debian        | `php83`, `php83-fpm`, `php83-mysqli`, `wp-cli`|
+| `mariadb`  | Debian        | `mariadb`, `mariadb-client`                   |
 
 The SSL certificate for NGINX is generated at build time using `openssl` and baked into the image. It is self-signed and valid for the `login.42.fr` domain.
 
