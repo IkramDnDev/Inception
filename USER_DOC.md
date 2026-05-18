@@ -141,14 +141,14 @@ mysecurepassword123
 
 **To change a non-sensitive value** (username, email, domain…):
 1. Edit `srcs/.env` with a text editor.
-2. Run `make clean` then `make` to rebuild with the new values.
+2. Run `make fclean` then `make` to rebuild with the new values.
 
 **To change a password:**
 1. Open the relevant file in `secrets/` (e.g. `secrets/db_password.txt`).
 2. Replace the content with the new password.
-3. Run `make clean` then `make` to apply the change.
+3. Run `make fclean` then `make` to apply the change.
 
-> ⚠️ `make clean` deletes all volumes and data. Make sure you have a backup if needed.
+> ⚠️ `make fclean` deletes all volumes and data. Make sure you have a backup if needed.
 
 ---
 
