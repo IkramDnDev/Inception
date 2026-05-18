@@ -65,7 +65,7 @@ make fclean
 make re
 ```
 
-Equivalent to `make clean` followed by `make`. Rebuilds all images and restarts.
+Equivalent to `make fclean` followed by `make`. Rebuilds all images and restarts.
 
 ---
 
