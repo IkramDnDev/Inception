@@ -34,7 +34,7 @@ Make sure the following tools are installed on your machine before starting:
 Add the following line to your `/etc/hosts` file if it is not already there:
 
 ```bash
-echo "127.0.0.1 idahhan.42.fr" | sudo tee -a /etc/hosts
+127.0.0.1    <your_login>.42.fr
 ```
 
 > On the 42 school machines this is usually handled by the Makefile. Check yours to confirm.
