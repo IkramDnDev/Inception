@@ -282,7 +282,7 @@ docker exec -it wordpress  sh
 docker exec -it mariadb    sh
 ```
 
-> Images are based on Debian, so bash is available by default.
+> Images are based on Debian, so `bash` is available by default.
 
 ### View container logs
 
@@ -322,8 +322,8 @@ Expected volumes:
 
 | Volume name           | Mounted in    | Path inside container     |
 |-----------------------|---------------|---------------------------|
-| `inception_db_data`   | mariadb       | `/var/lib/mysql`          |
-| `inception_wp_data`   | wordpress     | `/var/www/html`           |
+| `mariadb_data`        | mariadb       | `/var/lib/mysql`          |
+| `wordpress_data`      | wordpress     | `/var/www/html`           |
 
 ---
 
