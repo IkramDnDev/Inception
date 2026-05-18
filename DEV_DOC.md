@@ -339,7 +339,7 @@ Docker volumes store data outside the container filesystem. This means:
 ### Where data lives
 
 | Data                        | Volume               | Host path (approximate)        |
-|-----------------------------|-------------------------------------------------------|
+|-----------------------------|----------------------|--------------------------------|
 | MariaDB database files      | `mariadb_data`       | `/home/idahhan/data/mariadb/`  |
 | WordPress core + uploads    | `wordpress_data`     | `/home/idahhan/data/wordpress/`|
 
