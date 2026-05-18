@@ -53,7 +53,7 @@ Stops all running containers. Your database and files are preserved.
 ### Full reset (delete all data)
 
 ```bash
-make clean
+make fclean
 ```
 
 > ⚠️ **Warning:** This stops containers **and deletes all volumes** (database, WordPress files).  
