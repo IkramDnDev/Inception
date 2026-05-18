@@ -108,7 +108,7 @@ srcs/.env
 | `DOMAIN_NAME`    | — your site's domain                       |
 | `WP_TITLE`       | — WordPress site title                     |
 | `WP_ADMIN_USER`  | — WordPress admin username                 |
-| `WP_ADMIN_EMAIL` | - WordPress admin email                    |
+| `WP_ADMIN_EMAIL` | — WordPress admin email                    |
 | `WP_USER`        | — WordPress regular user                   |
 | `WP_USER_EMAIL`  | — regular user email                       |
 
