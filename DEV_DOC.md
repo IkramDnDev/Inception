@@ -338,10 +338,10 @@ Docker volumes store data outside the container filesystem. This means:
 
 ### Where data lives
 
-| Data                        | Volume               | Host path (approximate)                        |
-|-----------------------------|----------------------|------------------------------------------------|
-| MariaDB database files      | `inception_db_data`  | `/home/idahhan/data/mariadb/` *(or per Makefile)* |
-| WordPress core + uploads    | `inception_wp_data`  | `/home/idahhan/data/wordpress/` *(or per Makefile)* |
+| Data                        | Volume               | Host path (approximate)        |
+|-----------------------------|-------------------------------------------------------|
+| MariaDB database files      | `mariadb_data`       | `/home/idahhan/data/mariadb/`  |
+| WordPress core + uploads    | `wordpress_data`     | `/home/idahhan/data/wordpress/`|
 
 > The exact host paths depend on how volumes are declared in `docker-compose.yml`.  
 > If you use named volumes (not bind mounts), Docker manages the path internally under `/var/lib/docker/volumes/`.
