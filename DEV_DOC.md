@@ -282,7 +282,7 @@ docker exec -it wordpress  sh
 docker exec -it mariadb    sh
 ```
 
-> Most custom images use Alpine Linux, so use `sh` instead of `bash`.
+> Images are based on Debian, so bash is available by default.
 
 ### View container logs
 
