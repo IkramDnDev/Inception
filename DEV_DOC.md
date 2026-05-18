@@ -86,10 +86,10 @@ inception/
 
 | File | Purpose |
 |------|---------|
-| `docker-compose.yml` | Wires all services together: build context, volumes, secrets, networks, and dependencies (`depends_on`). |
+| `docker-compose.yml` | Wires all services together: build context, volumes, secrets, networks, and dependencies. |
 | `nginx/conf/nginx.conf` | Configures the HTTPS virtual host on port 443 with TLSv1.2/1.3 only. Proxies PHP requests to WordPress via FastCGI on port 9000. |
 | `wordpress/conf/www.conf` | PHP-FPM pool settings: listens on port 9000, controls worker processes. Replaces the default pool config inside the container. |
-| `wordpress/tools/setup.sh` | Runs once at container startup via `CMD`. Uses WP-CLI to install WordPress, create the admin user and regular user, and configure the site — reading credentials from `/run/secrets/`. |
+| `wordpress/tools/setup.sh` | Runs once at container startup via `ENTRYPOINT`. Uses WP-CLI to install WordPress, create the admin user and regular user, and configure the site — reading credentials from `/run/secrets/`. |
 | `mariadb/conf/50-server.cnf` | Adjusts MariaDB server defaults: bind address, character set, collation. Dropped into `/etc/mysql/mariadb.conf.d/` inside the image. |
 | `mariadb/tools/setup.sh` | Runs once at container startup. Initializes the database, creates the WordPress user with the correct privileges, and sets the root password — reading values from `/run/secrets/`. |
 
@@ -245,7 +245,7 @@ MariaDB must be ready before WordPress tries to connect to it. NGINX starts last
 
 ### Dockerfile overview
 
-Each service has its own `Dockerfile` under `srcs/requirements/<service>/`. All images are built on **Alpine Linux** (or Debian, depending on your base) and contain only what is strictly necessary — no package managers left behind, no unnecessary services.
+Each service has its own `Dockerfile` under `srcs/requirements/<service>/`. All images are built on **Debian Linux** and contain only what is strictly necessary — no package managers left behind, no unnecessary services.
 
 | Image      | Base          | Key packages installed                        |
 |------------|---------------|-----------------------------------------------|
