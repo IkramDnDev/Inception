@@ -48,7 +48,7 @@ inception/
 │
 ├── .gitignore
 ├── Makefile                          ← All build and management commands
-├── README.md                         ← documentation of all project
+├── README.md                         ← Project overview
 ├── USER_DOC.md                       ← User documentation
 ├── DEV_DOC.md                        ← Developer documentation (this file)
 │
@@ -65,22 +65,34 @@ inception/
         ├── nginx/
         │   ├── Dockerfile
         │   └── conf/
-        │       └── nginx.conf        ← NGINX config (TLSv1.2/1.3, port 443)
+        │       └── nginx.conf        ← NGINX virtual host (TLSv1.2/1.3, port 443)
         │
         ├── wordpress/
         │   ├── Dockerfile
-        │   └── conf/
-        │       └── www.conf          ← Wordpress config
+        │   ├── conf/
+        │   │   └── www.conf          ← PHP-FPM pool config (socket, workers)
         │   └── tools/
-        │       └── setup.sh          ← WP-CLI setup script
+        │       └── setup.sh          ← WP-CLI setup script (runs at container start)
         │
         └── mariadb/
             ├── Dockerfile
-            └── conf/
-                └── 50-server.cnf     ← DB init script
+            ├── conf/
+            │   └── 50-server.cnf     ← MariaDB server config (bind address, charset)
             └── tools/
-                └── setup.sh          ← Mariadb config
+                └── setup.sh          ← DB init script (creates user, database)
 ```
+
+### Key files at a glance
+
+| File | Purpose |
+|------|---------|
+| `docker-compose.yml` | Wires all services together: build context, volumes, secrets, networks, and dependencies (`depends_on`). |
+| `nginx/conf/nginx.conf` | Configures the HTTPS virtual host on port 443 with TLSv1.2/1.3 only. Proxies PHP requests to WordPress via FastCGI on port 9000. |
+| `wordpress/conf/www.conf` | PHP-FPM pool settings: listens on port 9000, controls worker processes. Replaces the default pool config inside the container. |
+| `wordpress/tools/setup.sh` | Runs once at container startup via `CMD`. Uses WP-CLI to install WordPress, create the admin user and regular user, and configure the site — reading credentials from `/run/secrets/`. |
+| `mariadb/conf/50-server.cnf` | Adjusts MariaDB server defaults: bind address, character set, collation. Dropped into `/etc/mysql/mariadb.conf.d/` inside the image. |
+| `mariadb/tools/setup.sh` | Runs once at container startup. Initializes the database, creates the WordPress user with the correct privileges, and sets the root password — reading values from `/run/secrets/`. |
+
 ---
 
 ## 3. Environment Setup
@@ -218,8 +230,30 @@ Shortcut for `make fclean && make`. Rebuilts all images and restarts with a clea
 |--------------|-----------------------------------------------------|
 | `make`       | Build images + start all containers                 |
 | `make down`  | Stop and remove containers (volumes kept)           |
-| `make fclean`| Stop containers + delete volumes + remove images    |
+| `make fclean` | Stop containers + delete volumes + remove images    |
 | `make re`    | Full clean rebuild (`fclean` + `make`)               |
+
+### Container startup order
+
+Docker Compose starts services in dependency order defined by `depends_on` in `docker-compose.yml`:
+
+```
+mariadb  →  wordpress  →  nginx
+```
+
+MariaDB must be ready before WordPress tries to connect to it. NGINX starts last since it proxies to WordPress. If you see WordPress crashing on first boot, it is usually because MariaDB has not finished initializing yet — `make re` fixes this.
+
+### Dockerfile overview
+
+Each service has its own `Dockerfile` under `srcs/requirements/<service>/`. All images are built on **Alpine Linux** (or Debian, depending on your base) and contain only what is strictly necessary — no package managers left behind, no unnecessary services.
+
+| Image      | Base          | Key packages installed                        |
+|------------|---------------|-----------------------------------------------|
+| `nginx`    | Alpine        | `nginx`, `openssl` (for self-signed cert)     |
+| `wordpress`| Alpine        | `php83`, `php83-fpm`, `php83-mysqli`, `wp-cli`|
+| `mariadb`  | Alpine        | `mariadb`, `mariadb-client`                   |
+
+The SSL certificate for NGINX is generated at build time using `openssl` and baked into the image. It is self-signed and valid for the `login.42.fr` domain.
 
 ---
 
