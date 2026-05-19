@@ -82,13 +82,10 @@ inception/
 
 | File | Purpose |
 |------|---------|
-| `docker-compose.yml` | Wires all services together: build context, volumes, secrets, networks, and dependencies. |
-| `nginx/conf/nginx.conf` | Configures the HTTPS virtual host on port 443 with TLSv1.2/1.3 only. Proxies PHP requests to WordPress via FastCGI on port 9000. |
-| `wordpress/conf/www.conf` | PHP-FPM pool settings: listens on port 9000, controls worker processes. Replaces the default pool config inside the container. |
-| `wordpress/tools/setup.sh` | Runs once at container startup via `ENTRYPOINT`. Uses WP-CLI to install WordPress, create the admin user and regular user, and configure the site — reading credentials from `/run/secrets/`. |
-| `mariadb/conf/50-server.cnf` | Adjusts MariaDB server defaults: bind address, character set, collation. Dropped into `/etc/mysql/mariadb.conf.d/` inside the image. |
-| `mariadb/tools/setup.sh` | Runs once at container startup. Initializes the database, creates the WordPress user with the correct privileges, and sets the root password — reading values from `/run/secrets/`. |
-
+| `docker-compose.yml` | Wires all services together: build contexts, persistent volumes, Docker secrets, internal networks, and container dependencies. |
+| `nginx/conf/nginx.conf` | Configures the HTTPS virtual host on port 443 with TLSv1.2/1.3 only. Proxies PHP requests to the WordPress container via FastCGI on port 9000. |
+| `wordpress/tools/setup.sh` | Runs once at container startup via `ENTRYPOINT`. Uses WP-CLI to install WordPress, create the admin and regular user, and configure the site — reading credentials from `/run/secrets/`. |
+| `mariadb/tools/setup.sh` | Runs once at container startup. Initializes the internal database structures (`mysql_install_db`), starts a temporary instance to provision the WordPress user/database securely, and handles the final transition to the foreground. |
 ---
 
 ## 3. Environment Setup
