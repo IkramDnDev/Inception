@@ -120,7 +120,7 @@ inception/
 │
 ├── .gitignore
 ├── Makefile                          ← All build and management commands
-├── README.md                         ← documentation of all project
+├── README.md                         ← Project overview
 ├── USER_DOC.md                       ← User documentation
 ├── DEV_DOC.md                        ← Developer documentation (this file)
 │
@@ -137,21 +137,17 @@ inception/
         ├── nginx/
         │   ├── Dockerfile
         │   └── conf/
-        │       └── nginx.conf        ← NGINX config (TLSv1.2/1.3, port 443)
+        │       └── nginx.conf        ← NGINX virtual host (TLSv1.2/1.3, port 443)
         │
         ├── wordpress/
         │   ├── Dockerfile
-        │   └── conf/
-        │       └── www.conf          ← Wordpress config
         │   └── tools/
-        │       └── setup.sh          ← WP-CLI setup script
+        │       └── setup.sh          ← WP-CLI setup script (runs at container start)
         │
         └── mariadb/
             ├── Dockerfile
-            └── conf/
-                └── 50-server.cnf     ← DB init script
             └── tools/
-                └── setup.sh          ← Mariadb config
+                └── setup.sh          ← DB init script (creates user, database)
 ```
 ### Installation
 

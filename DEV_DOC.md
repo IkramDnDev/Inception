@@ -69,15 +69,11 @@ inception/
         │
         ├── wordpress/
         │   ├── Dockerfile
-        │   ├── conf/
-        │   │   └── www.conf          ← PHP-FPM pool config (socket, workers)
         │   └── tools/
         │       └── setup.sh          ← WP-CLI setup script (runs at container start)
         │
         └── mariadb/
             ├── Dockerfile
-            ├── conf/
-            │   └── 50-server.cnf     ← MariaDB server config (bind address, charset)
             └── tools/
                 └── setup.sh          ← DB init script (creates user, database)
 ```

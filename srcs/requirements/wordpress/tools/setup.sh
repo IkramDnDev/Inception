@@ -4,9 +4,9 @@ MYSQL_PASSWORD=$(cat /run/secrets/db_password)
 WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
 WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
 
-# Attendre que MariaDB soit accessible sur le réseau
+
+
 while ! mariadb-admin ping -h mariadb --silent; do
-    echo "En attente de MariaDB..."
     sleep 2
 done
 
@@ -36,7 +36,4 @@ if [ ! -f /var/www/html/wp-config.php ]; then
 
 fi
 
-# chown -R www-data:www-data /var/www/html
-
-echo "WordPress est prêt et PHP-FPM démarre !"
 exec php-fpm7.4 -F
