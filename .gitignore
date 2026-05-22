@@ -1,5 +1,0 @@
-# Avoid pushing local configuration parameters
-.env
-
-# Avoid pushing sensitive password and credential files
-secrets/
