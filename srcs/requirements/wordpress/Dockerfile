@@ -19,6 +19,8 @@ RUN sed -i 's|listen = /run/php/php7.4-fpm.sock|listen = 9000|g' /etc/php/7.4/fp
 COPY tools/setup.sh /usr/local/bin/setup.sh
 RUN chmod +x /usr/local/bin/setup.sh
 
+EXPOSE 9000
+
 WORKDIR /var/www/html
 
 ENTRYPOINT ["/usr/local/bin/setup.sh"]
