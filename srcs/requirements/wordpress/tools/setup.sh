@@ -4,8 +4,6 @@ MYSQL_PASSWORD=$(cat /run/secrets/db_password)
 WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
 WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
 
-
-
 while ! mariadb-admin ping -h mariadb --silent; do
     sleep 2
 done
@@ -28,7 +26,6 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --admin_email=$WP_ADMIN_EMAIL \
         --allow-root
 
-    echo " start theam "
     wp theme install variations --allow-root
     wp theme activate variations --allow-root
 
